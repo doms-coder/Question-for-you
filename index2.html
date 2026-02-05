@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One Question</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin-bottom: 25px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background-color: #4CAF50;
+      color: white;
+      margin-right: 10px;
+    }
+
+    #noBtn {
+      background-color: #f44336;
+      color: white;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="content">
+    <h1 id="question">Will you willingly want to try again?</h1>
+    <button id="yesBtn" onclick="yesAnswer()">Yes</button>
+    <button id="noBtn" ontouchstart="noAnswer()">No</button>
+  </div>
+
+  <script>
+    function yesAnswer() {
+      document.getElementById("content").innerHTML = `
+        <h1>💌 A Letter For You</h1>
+        <p>
+          Thank you for choosing to try again.<br><br>
+          I know things weren’t always easy, and I won’t pretend I was perfect.
+          But this choice matters to me more than you know.<br><br>
+          I’m not asking for everything to be okay right away.
+          I’m just asking for a chance to grow, to understand you better,
+          and to love you with patience and sincerity.<br><br>
+          No pressure. No forcing.
+          Just two people choosing to try, willingly and honestly.<br><br>
+          🤍
+        </p>
+      `;
+    }
+
+    function noAnswer() {
+      const question = document.getElementById("question");
+      const noBtn = document.getElementById("noBtn");
+
+      question.innerText = "Are you sure?";
+
+      const maxX = window.innerWidth - 140;
+      const maxY = window.innerHeight - 100;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+  </script>
+
+</body>
+</html>
